@@ -29,4 +29,9 @@ urlpatterns = [
         "api/",
         include("products.urls")
     ),
+
+    path(
+        "api/cart/",
+        include("cart.urls")
+    ),
 ]

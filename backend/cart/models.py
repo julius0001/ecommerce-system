@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.db import models
 from django.db.models.constraints import UniqueConstraint
+from products.models import Product
 
 # Create your models here.
 class Cart(models.Model):
@@ -9,10 +10,19 @@ class Cart(models.Model):
        on_delete=models.CASCADE, 
        related_name='cart' 
     )
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(auto_now_add=True, null=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return f"{self.user.username}'s Cart"
+
+    @property
+    def total(self):
+        return sum(item.subtotal for item in self.items.all())
+
+    @property
+    def total_items(self):
+        return sum(item.quantity for item in self.items.all())
 
 class CartItem(models.Model):
     cart = models.ForeignKey(
@@ -21,11 +31,14 @@ class CartItem(models.Model):
         related_name="items",
     )
     product = models.ForeignKey(
-        "products.Product",
+        Product,
         on_delete=models.CASCADE,
         related_name="cart_items",
     )
     quantity = models.PositiveIntegerField(default=1)
+
+    created_at = models.DateTimeField(auto_now_add=True, null=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         constraints = [
@@ -39,7 +52,6 @@ class CartItem(models.Model):
         return f"{self.product.name} x {self.quantity}"
 
 
-    UniqueConstraint(
-        fields=["cart", "product"],
-        name="unique_product_per_cart",
-    )
+    @property
+    def subtotal(self):
+        return self.product.price * self.quantity
