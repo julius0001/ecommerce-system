@@ -31,6 +31,7 @@ class OrderSerializer(serializers.ModelSerializer):
             "status",
             "payment_status",
             "total",
+            "paid_at",
             "items",
             "created_at",
             "updated_at",

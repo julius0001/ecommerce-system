@@ -11,6 +11,9 @@ from cart.models import Cart
 from .models import Order, OrderItem
 from .serializers import OrderSerializer
 
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
+
 # Create your views here.
 class CheckoutView(APIView):
 
@@ -122,6 +125,51 @@ class OrderHistoryView(APIView):
         )
 
         return Response(serializer.data)
+
+class OrderPaymentView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, order_id):
+
+        order = get_object_or_404(
+            Order,
+            id=order_id,
+            user=request.user,
+        )
+
+        # Prevent paying for an already-paid order
+        if order.payment_status == "paid":
+            return Response(
+                {
+                    "error": "This order has already been paid."
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        # Simulate successful payment
+        order.payment_status = "paid"
+        order.status = "processing"
+        order.paid_at = timezone.now()
+
+        order.save(
+            update_fields=[
+                "payment_status",
+                "status",
+                "paid_at",
+                "updated_at",
+            ]
+        )
+
+        serializer = OrderSerializer(order)
+
+        return Response(
+            {
+                "message": "Payment simulated successfully.",
+                "order": serializer.data,
+            },
+            status=status.HTTP_200_OK,
+        )
 
 
 

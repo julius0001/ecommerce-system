@@ -3,6 +3,8 @@ from django.db import models
 
 from products.models import Product
 
+from django.utils import timezone
+
 # Create your models here.
 class Order(models.Model):
 
@@ -41,6 +43,11 @@ class Order(models.Model):
         max_digits=12, 
         decimal_places=2,
         default=0,
+     )
+
+     paid_at = models.DateTimeField(
+        null=True,
+        blank=True
      )
 
      created_at = models.DateTimeField(auto_now_add=True)

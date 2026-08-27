@@ -3,6 +3,7 @@ from django.urls import path
 from .views import (
     CheckoutView,
     OrderHistoryView,
+    OrderPaymentView,
 )
 
 
@@ -17,5 +18,11 @@ urlpatterns = [
         "",
         OrderHistoryView.as_view(),
         name="order-history",
+    ),
+
+    path(
+        "<int:order_id>/pay/",
+        OrderPaymentView.as_view(),
+        name="order-payment",
     ),
 ]
