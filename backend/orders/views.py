@@ -126,6 +126,22 @@ class OrderHistoryView(APIView):
 
         return Response(serializer.data)
 
+class OrderDetailView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, order_id):
+
+        order = get_object_or_404(
+            Order.objects.prefetch_related("items"),
+            id=order_id,
+            user=request.user,
+        )
+
+        serializer = OrderSerializer(order)
+
+        return Response(serializer.data)
+
 class OrderPaymentView(APIView):
 
     permission_classes = [IsAuthenticated]

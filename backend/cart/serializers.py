@@ -22,6 +22,11 @@ class CartItemSerializer(serializers.ModelSerializer):
         read_only=True,
     )
 
+    image = serializers.ImageField(
+        source="product.image",
+        read_only=True,
+    )
+
     class Meta:
         model = CartItem
         fields = [
@@ -31,13 +36,24 @@ class CartItemSerializer(serializers.ModelSerializer):
             "quantity",
             "unit_price",
             "subtotal",
+            "image",
         ]
         read_only_fields = [
             "id",
             "product_name",
             "unit_price",
             "subtotal",
+            "image",
         ]
+
+    def validate_quantity(self, value):
+
+        if value <= 0:
+            raise serializers.ValidationError(
+                "Quantity must be greater than zero"
+            )
+
+        return value
 
 
 class CartSerializer(serializers.ModelSerializer):
@@ -66,3 +82,20 @@ class CartSerializer(serializers.ModelSerializer):
             "created_at",
             "updated_at",
         ]
+
+    def validate(self, attrs):
+
+        product = attrs.get("product")
+        quantity = attrs.get("quantity")
+
+        if quantity > product.stock:
+            raise serializers.ValidationError(
+               {
+                    "quantity": (
+                        f"Only {product.stock} "
+                        f"items are available."
+                    )
+                }
+            )
+
+        return attrs
