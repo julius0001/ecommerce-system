@@ -41,39 +41,6 @@ function Register() {
             return;
         }
 
-        if (backendError?.username) {
-
-            setError(backendError.username[0]);
-
-        } else if  (backendError?.email) {
-
-            setError(backendError?.email[0]);
-
-        } else if  (backendError?.first_name) {
-
-            setError(backendError?.first_namel[0]);
-            
-        } else if  (backendError?.last_name) {
-
-            setError(backendError?.last_name[0]);
-            
-        } else if  (backendError?.password) {
-
-            setError(backendError?.password[0]);
-            
-        } else if  (backendError?.password_confirmation) {
-
-            setError(backendError?.password_confirmation[0]);
-            
-        } else if  (backendError?.detail) {
-
-            setError(backendError?.detail);
-            
-        } else {
-
-            setError("Unable to create account.")
-        }
-
         setLoading(true);
 
         try {

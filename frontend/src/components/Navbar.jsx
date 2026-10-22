@@ -5,7 +5,7 @@ import { useAuth } from "../context/AuthContext";
 function Navbar() {
 
     const navigate = useNavigate();
-    const { accessToken, logout } = useAuth();
+    const { accessToken, user, logout } = useAuth();
 
     const [menuOpen, setMenuOpen] = useState(false);
 
@@ -73,9 +73,25 @@ function Navbar() {
                             Products
                         </NavLink>
 
+                        <NavLink
+                            to="/chat"
+                            className={navLinkClass}
+                        >
+                            Ask us
+                        </NavLink>
+
 
                         {accessToken && (
                             <>
+
+                                {user?.is_staff && (
+                                    <NavLink
+                                        to="/staff/products"
+                                        className={navLinkClass}
+                                    >
+                                        Manage Products
+                                    </NavLink>
+                                )}
 
                                 {/* Cart */}
 
@@ -104,9 +120,12 @@ function Navbar() {
 
                                 <span className="h-5 w-px bg-gray-200" />
 
-                                <span className="text-sm text-gray-500">
+                                <NavLink
+                                    to="/profile"
+                                    className={navLinkClass}
+                                >
                                     👤 Account
-                                </span>
+                                </NavLink>
 
 
                                 {/* Logout */}
@@ -225,9 +244,27 @@ function Navbar() {
                                 Products
                             </NavLink>
 
+                            <NavLink
+                                to="/chat"
+                                onClick={closeMenu}
+                                className={navLinkClass}
+                            >
+                                Ask us
+                            </NavLink>
+
 
                             {accessToken && (
                                 <>
+
+                                    {user?.is_staff && (
+                                        <NavLink
+                                            to="/staff/products"
+                                            onClick={closeMenu}
+                                            className={navLinkClass}
+                                        >
+                                            Manage Products
+                                        </NavLink>
+                                    )}
 
                                     <NavLink
                                         to="/cart"
@@ -249,9 +286,13 @@ function Navbar() {
 
                                     <div className="border-t border-gray-100 pt-4">
 
-                                        <p className="mb-3 text-sm text-gray-500">
+                                        <NavLink
+                                            to="/profile"
+                                            onClick={closeMenu}
+                                            className={`${navLinkClass} mb-3 block`}
+                                        >
                                             👤 Account
-                                        </p>
+                                        </NavLink>
 
                                         <button
                                             onClick={handleLogout}

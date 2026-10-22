@@ -28,3 +28,7 @@ A full-stack e-commerce application built with React, Django REST Framework, and
 - Checkout
 - Order history
 - Payment simulation
+- Shopping assistant for product questions, pricing, and live stock
+
+The assistant is available from the **Ask us** navigation link. It uses the
+current product catalog and does not require an external AI provider or API key.
