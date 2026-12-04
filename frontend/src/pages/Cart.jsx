@@ -117,22 +117,14 @@ function Cart() {
     };
 
     const handleCheckout = async () => {
-
         try {
-
+            setCheckingOut(true);
             setError("");
 
             const order = await checkout();
 
-            console.log(
-                "Order created:",
-                order
-            );
-
             navigate(`/orders/${order.id}`);
-        
         } catch (error) {
-
             console.error(error);
 
             setError(
@@ -140,8 +132,9 @@ function Cart() {
                 error.response?.data?.detail ||
                 "Checkout failed."
             );
+        } finally {
+            setCheckingOut(false);
         }
-
     };
 
     const handleClearCart = async () => {
