@@ -1,11 +1,12 @@
-import api from "./axios";
+import api, { API_ORIGIN } from "./axios";
 
 export const getImageUrl = (image) => {
     if (!image) return null;
+
     if (image.startsWith("http://") || image.startsWith("https://")) {
         return image;
     }
-    return `http://127.0.0.1:8000${image}`;
+    return `${API_ORIGIN}${image.startsWith("/") ? "" : "/"}${image}`;
 };
 
 export const getProducts = async (params = {}) => {

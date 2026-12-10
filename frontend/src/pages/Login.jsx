@@ -31,11 +31,6 @@ function Login() {
                 password
             );
 
-            console.log(
-                "Login response:",
-                data
-            );
-
             login(
                 data.access,
                 data.refresh
@@ -49,12 +44,6 @@ function Login() {
             });
 
         } catch (error) {
-
-            console.error(
-                "Login failed:",
-                error.response?.data ||
-                error.message
-            );
 
             setError(
                 "Invalid username or password."

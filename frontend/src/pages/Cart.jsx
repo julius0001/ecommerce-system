@@ -10,6 +10,7 @@ import {
 
 import { checkout } from "../api/orders";
 import { useNavigate } from "react-router-dom";
+import { getImageUrl } from "../api/products";
 
 function Cart() {
 
@@ -31,14 +32,9 @@ function Cart() {
 
             const data = await getCart();
 
-            console.log("Cart:", data);
-
             setCart(data);
 
         } catch (error) {
-
-            console.error(error);
-
             setError(
                 error.response?.data?.detail ||
                 "Unable to load cart."
@@ -76,9 +72,6 @@ function Cart() {
             setCart(data);
 
         } catch (error) {
-
-            console.error(error);
-
             setError(
                 error.response?.data?.error ||
                 "Unable to update quantity."
@@ -102,9 +95,6 @@ function Cart() {
             await loadCart();
 
         } catch (error) {
-
-            console.error(error);
-
             setError(
                 error.response?.data?.error ||
                 "Unable to remove item."
@@ -125,7 +115,6 @@ function Cart() {
 
             navigate(`/orders/${order.id}`);
         } catch (error) {
-            console.error(error);
 
             setError(
                 error.response?.data?.error ||
@@ -150,7 +139,6 @@ function Cart() {
 
         } catch (error) {
 
-            console.error(error);
 
             setError(
                 error.response?.data?.error ||
@@ -308,9 +296,7 @@ function Cart() {
 
                                                     <img
                                                         src={
-                                                            item.image.startsWith("http")
-                                                                ? item.image
-                                                                : `http://127.0.0.1:8000${item.image}`
+                                                            getImageUrl(item.image)
                                                         }
                                                         alt={productName}
                                                         className="h-full w-full object-cover"

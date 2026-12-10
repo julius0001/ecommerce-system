@@ -54,20 +54,9 @@ function Register() {
                 password_confirmation
             );
 
-            console.log(
-                "Registration response:",
-                data
-            );
-
             navigate("/login");
 
         } catch (error) {
-
-            console.error(
-                "Registration failed:",
-                error.response?.data ||
-                error.message
-            );
 
             const backendError =
                 error.response?.data;

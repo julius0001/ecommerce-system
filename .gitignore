@@ -1,26 +1,29 @@
- # Python
+
+# Python
 __pycache__/
 *.py[cod]
 *.pyo
+*.log
 
 # Django
-*.log
 db.sqlite3
 media/
 staticfiles/
 
-# Virtual environment
-backend/venv/
+# Virtual environments
 venv/
+.venv/
+env/
+backend/venv/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
 
 # Node
 frontend/node_modules/
 frontend/dist/
-
-# Environment
-.env
-*.env
 
 # IDE
 .vscode/
@@ -29,3 +32,11 @@ frontend/dist/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local database backups
+*_before_cloudinary.json
+# Testing and coverage
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/

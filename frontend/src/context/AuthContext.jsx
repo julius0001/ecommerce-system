@@ -28,7 +28,6 @@ export function AuthProvider({ children }) {
             .catch((error) => {
                 console.error(
                     "Unable to load the signed-in user's profile:",
-                    error.response?.data || error.message
                 );
                 if (active) {
                     setUser(null);

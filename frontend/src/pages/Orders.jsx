@@ -18,13 +18,9 @@ function Orders() {
 
             const data = await getOrders();
 
-            console.log("Orders:", data);
-
             setOrders(data.results || data);
 
         } catch (error) {
-
-            console.error(error);
 
             setError(
                 error.response?.data?.detail ||

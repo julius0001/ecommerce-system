@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import api from "../api/axios";
 import { addToCart } from "../api/cart";
+import { getImageUrl } from "../api/products";
 
 function ProductDetails() {
 
@@ -37,8 +38,6 @@ function ProductDetails() {
                 setProduct(response.data);
 
             } catch (error) {
-
-                console.error(error);
 
                 setError(
                     error.response?.data?.detail ||
@@ -85,8 +84,6 @@ function ProductDetails() {
             );
 
         } catch (error) {
-
-            console.error(error);
 
             setError(
                 error.response?.data?.error ||
@@ -170,7 +167,7 @@ function ProductDetails() {
                         {product.image ? (
 
                             <img
-                                src={product.image}
+                                src={getImageUrl(product.image)}
                                 alt={product.name}
                                 className="max-h-[450px] w-full object-contain"
                             />

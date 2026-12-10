@@ -33,8 +33,6 @@ function OrderDetails() {
 
             } catch (error) {
 
-                console.error(error);
-
                 setError(
                     error.response?.data?.detail ||
                     error.response?.data?.error ||
@@ -69,8 +67,6 @@ function OrderDetails() {
             );
 
         } catch (error) {
-
-            console.error(error);
 
             setError(
                 error.response?.data?.error ||

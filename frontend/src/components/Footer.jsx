@@ -11,14 +11,14 @@ function Footer() {
                             Mj-<span className="text-indigo-600">Store</span>
                         </Link>
                         <p className="mt-4 text-sm leading-6 text-gray-500">
-                            Your trusted destination for premium smartphones, laptops, electronics, and accessories. Fast delivery and secure M-Pesa payments across Kenya.
+                            Explore smartphones, laptops, electronics, and accessories through a full-stack e-commerce demonstration featuring product discovery, shopping carts, order management, and simulated checkout.
                         </p>
                         <div className="mt-6 flex items-center gap-3 text-xs text-gray-400">
                             <span className="rounded-md bg-emerald-50 px-2 py-1 font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
-                                Verified Merchant
+                                E-commerce Demo
                             </span>
                             <span className="rounded-md bg-indigo-50 px-2 py-1 font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200">
-                                24/7 AI Support
+                                Shoping Assistant
                             </span>
                         </div>
                     </div>
@@ -99,18 +99,18 @@ function Footer() {
                             Safe & Secure
                         </h3>
                         <p className="mt-4 text-sm text-gray-500">
-                            Supported payments include Safaricom M-Pesa and major bank cards.
+                            This demonstration uses simulated payment processing. No real payments are accepted.
                         </p>
                         <div className="mt-4 flex flex-wrap items-center gap-2">
                             <span className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-bold text-emerald-800">
-                                🟢 M-PESA
+                                DEMO PAYMENT
                             </span>
                             <span className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-semibold text-gray-700">
-                                💳 Visa / MC
+                                TEST CHECKOUT
                             </span>
                         </div>
                         <p className="mt-4 text-xs text-gray-400">
-                            Mombasa, Kenya • Delivery nationwide
+                            Mombasa, Kenya • Online Store Demo
                         </p>
                     </div>
                 </div>

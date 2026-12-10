@@ -27,7 +27,6 @@ function ProductCard({ product, badge }) {
             setMessage("Added to cart!");
             setTimeout(() => setMessage(""), 3000);
         } catch (err) {
-            console.error(err);
             setError(
                 err.response?.data?.error ||
                 err.response?.data?.detail ||

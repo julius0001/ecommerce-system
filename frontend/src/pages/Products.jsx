@@ -36,7 +36,7 @@ function Products() {
                     ]);
                 }
             } catch (err) {
-                console.error("Failed to load categories:", err);
+             // Default categories remain available if loading fails.
             }
         };
         loadCategories();
@@ -62,7 +62,6 @@ function Products() {
                 const data = await getProducts(params);
                 setProducts(data.results || data);
             } catch (err) {
-                console.error(err);
                 setError("Unable to load products. Please check connection.");
             } finally {
                 setLoading(false);

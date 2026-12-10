@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { getProducts, getCategories } from "../api/products";
 import ProductCard from "../components/ProductCard";
-import heroImage from "../assets/Smartphone.jpg";
+import heroImage from "../assets/Smartphone.webp";
 
 const FALLBACK_CATEGORIES = [
     {
@@ -68,7 +68,6 @@ function Home() {
                 const results = productsData.value?.results || productsData.value || [];
                 setProducts(results);
             } else {
-                console.error("Failed to load products:", productsData.reason);
                 setError("Unable to load latest products. Please check connection.");
             }
 
@@ -86,7 +85,6 @@ function Home() {
                 setCategories(merged);
             }
         } catch (err) {
-            console.error("Error loading home data:", err);
             setError("Unable to connect to the backend server.");
         } finally {
             setLoading(false);
@@ -134,7 +132,7 @@ function Home() {
                             </h1>
 
                             <p className="mt-6 max-w-xl text-base leading-7 text-indigo-100 sm:text-lg">
-                                Discover verified smartphones, high-performance laptops, and audio gear with rapid delivery and secure M-Pesa checkout.
+                                Discover smartphones, laptops, and audio gear with a smooth shopping experience and convenient demo checkout.
                             </p>
 
                             {/* Connected Hero Search Bar */}
@@ -234,8 +232,8 @@ function Home() {
                                             <p className="text-xs text-indigo-200">Categories</p>
                                         </div>
                                         <div className="rounded-xl bg-white/5 p-2.5">
-                                            <p className="text-lg font-bold text-emerald-300">M-PESA</p>
-                                            <p className="text-xs text-indigo-200">Checkout</p>
+                                            <p className="text-lg font-bold text-emerald-300">Demo</p>
+                                            <p className="text-xs text-indigo-200">Payment </p>
                                         </div>
                                     </div>
                                 </div>
@@ -448,10 +446,10 @@ function Home() {
                             🛡️
                         </div>
                         <h3 className="text-base font-bold text-gray-900">
-                            100% Genuine Tech
+                            Product Information Transparency
                         </h3>
                         <p className="mt-2 text-sm leading-6 text-gray-500">
-                            Every laptop, smartphone, and accessory is inspected for authenticity and backed by our replacement warranty.
+                           Explore product descriptions, specifications, pricing, and availability beforemaking a purchase.
                         </p>
                     </div>
 
@@ -460,10 +458,10 @@ function Home() {
                             🟢
                         </div>
                         <h3 className="text-base font-bold text-gray-900">
-                            Instant M-Pesa Checkout
+                            Simulated Payment Checkout
                         </h3>
                         <p className="mt-2 text-sm leading-6 text-gray-500">
-                            Seamless checkout with instant STK push payment verification for hassle-free order fulfillment.
+                            Experience the checkout workflow with simulated payment processing. No real money is charged.
                         </p>
                     </div>
 
@@ -472,10 +470,10 @@ function Home() {
                             🚚
                         </div>
                         <h3 className="text-base font-bold text-gray-900">
-                            Fast Tracked Shipping
+                            Order Management & Tracking
                         </h3>
                         <p className="mt-2 text-sm leading-6 text-gray-500">
-                            Same-day dispatch within Mombasa and reliable nationwide courier delivery with live status tracking.
+                            View your order history and monitor order status from your account dashboard.
                         </p>
                     </div>
                 </div>
